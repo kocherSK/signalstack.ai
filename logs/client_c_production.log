@@ -1,0 +1,170 @@
+{
+  "report_name": "Regression Automation Execution Report",
+  "generated_on": "2026-05-20T01:18:34Z",
+  "build_info": {
+    "jenkins_job": "Regression_Automation_Pack",
+    "build_number": "104",
+    "environment": "QA",
+    "release_version": "R12.5",
+    "client": "ATT",
+    "execution_node": "qa-linux-agent-02"
+  },
+  "summary": {
+    "total_features": 2,
+    "total_scenarios": 5,
+    "passed": 2,
+    "failed": 3,
+    "skipped": 0,
+    "duration_seconds": 502
+  },
+  "features": [
+    {
+      "feature_name": "Customer Checkout Feature",
+      "feature_file": "features/checkout.feature",
+      "status": "FAILED",
+      "scenarios": [
+        {
+          "scenario_name": "Verify customer checkout flow",
+          "status": "FAILED",
+          "duration_seconds": 43,
+          "steps": [
+            {
+              "keyword": "Given",
+              "step": "User navigates to checkout page",
+              "status": "PASSED",
+              "duration_ms": 3000
+            },
+            {
+              "keyword": "When",
+              "step": "User enters payment details",
+              "status": "PASSED",
+              "duration_ms": 4000
+            },
+            {
+              "keyword": "Then",
+              "step": "Payment section should load successfully",
+              "status": "FAILED",
+              "duration_ms": 35000,
+              "error_message": "org.openqa.selenium.TimeoutException: Expected condition failed waiting for payment-section visibility",
+              "stack_trace": [
+                "at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:95)",
+                "at com.company.automation.checkout.PaymentPage.waitForPaymentSection(PaymentPage.java:104)",
+                "at com.company.automation.tests.CheckoutTest.verifyCheckoutFlow(CheckoutTest.java:58)"
+              ],
+              "screenshot": "screenshots/checkout_timeout.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "feature_name": "Customer API Validation",
+      "feature_file": "features/customer_api.feature",
+      "status": "FAILED",
+      "scenarios": [
+        {
+          "scenario_name": "Verify customer profile update API",
+          "status": "FAILED",
+          "duration_seconds": 18,
+          "steps": [
+            {
+              "keyword": "Given",
+              "step": "Profile update API endpoint is available",
+              "status": "PASSED",
+              "duration_ms": 2000
+            },
+            {
+              "keyword": "When",
+              "step": "User submits profile update request",
+              "status": "PASSED",
+              "duration_ms": 5000
+            },
+            {
+              "keyword": "Then",
+              "step": "API should return HTTP 200",
+              "status": "FAILED",
+              "duration_ms": 3000,
+              "error_message": "java.lang.AssertionError: Expected status code 200 but found 500",
+              "response_body": {
+                "errorCode": "INTERNAL_SERVER_ERROR",
+                "message": "Database connection unavailable"
+              }
+            }
+          ]
+        },
+        {
+          "scenario_name": "Verify customer order history retrieval",
+          "status": "FAILED",
+          "duration_seconds": 41,
+          "steps": [
+            {
+              "keyword": "Given",
+              "step": "Customer order history exists",
+              "status": "PASSED",
+              "duration_ms": 1000
+            },
+            {
+              "keyword": "When",
+              "step": "User requests order history",
+              "status": "FAILED",
+              "duration_ms": 39000,
+              "error_message": "java.sql.SQLTimeoutException: Connection timeout while executing query",
+              "stack_trace": [
+                "at oracle.jdbc.driver.T4CPreparedStatement.executeQuery(T4CPreparedStatement.java:1201)",
+                "at com.company.database.OrderRepository.fetchOrderHistory(OrderRepository.java:211)",
+                "at com.company.service.OrderService.getOrderHistory(OrderService.java:92)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "feature_name": "Customer Login Feature",
+      "feature_file": "features/login.feature",
+      "status": "PASSED",
+      "scenarios": [
+        {
+          "scenario_name": "Verify customer login",
+          "status": "PASSED",
+          "duration_seconds": 20,
+          "retry_attempts": 1,
+          "steps": [
+            {
+              "keyword": "Given",
+              "step": "User is on login page",
+              "status": "PASSED",
+              "duration_ms": 2000
+            },
+            {
+              "keyword": "When",
+              "step": "User clicks login button",
+              "status": "PASSED_AFTER_RETRY",
+              "duration_ms": 12000,
+              "warning": "org.openqa.selenium.ElementClickInterceptedException detected during first attempt"
+            },
+            {
+              "keyword": "Then",
+              "step": "User should be logged in successfully",
+              "status": "PASSED",
+              "duration_ms": 3000
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "failure_categories": [
+    "Selenium Timeout Failures",
+    "API Assertion Failures",
+    "Database Timeout Failures",
+    "UI Element Click Interception"
+  ],
+  "known_flaky_tests": [
+    {
+      "scenario": "Verify customer login",
+      "reason": "Intermittent Selenium click interception issue"
+    }
+  ],
+  "execution_result": "UNSTABLE"
+}

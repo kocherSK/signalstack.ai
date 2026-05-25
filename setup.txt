@@ -1,0 +1,19 @@
+install python v11 or v12
+
+Create Fresh Environment Using Python 3.12
+	py -mvenv .adkenv
+
+Activate Environment
+	.adkenv\Scripts\activate
+	
+Upgrade pip/setuptools/wheel
+	python -m pip install --upgrade pip setuptools wheel
+	
+Install Google Cloud Dependencies FIRST
+	pip install google-cloud-resource-manager
+
+Install ADK
+	pip install google-adk
+
+create adk project
+	adk create signalstack
